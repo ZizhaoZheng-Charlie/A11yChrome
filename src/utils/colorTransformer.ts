@@ -412,6 +412,14 @@ export class ColorTransformer {
         return null;
       }
 
+      // Don't transform pure black (0, 0, 0) or pure white (255, 255, 255)
+      const [r, g, b] = rgb;
+      const isBlack = r === 0 && g === 0 && b === 0;
+      const isWhite = r === 255 && g === 255 && b === 255;
+      if (isBlack || isWhite) {
+        return colorValue; // Return original color unchanged
+      }
+
       // Apply matrix transformation
       const transformed = this.applyMatrix(rgb);
       if (

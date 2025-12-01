@@ -49,80 +49,80 @@
           semantic HTML and add ARIA attributes.</span>
       </div>
     </section>
-    <section aria-labelledby="color-customization-heading" class="mt-6 pt-6 border-t border-gray-200">
-      <h2 id="color-customization-heading" class="text-base mb-4 m-0 text-gray-800">Color Customization</h2>
-      <p class="text-xs text-gray-600 mb-4">Adjust RGB channels to help distinguish colors better for color-blind users.
+    <section aria-labelledby="color-customization-heading" class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+      <h2 id="color-customization-heading" class="text-base mb-4 m-0 text-gray-800 dark:text-gray-100">Color Customization</h2>
+      <p class="text-xs text-gray-600 dark:text-gray-400 mb-4">Adjust RGB channels to help distinguish colors better for color-blind users.
       </p>
       <div class="mb-4">
         <button id="color-enabled" type="button" aria-label="Toggle color customization"
-          class="w-full py-2.5 px-2.5 bg-blue-500 text-white border-none rounded cursor-pointer text-sm font-medium hover:bg-blue-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+          class="w-full py-2.5 px-2.5 bg-blue-500 dark:bg-blue-600 text-white border-none rounded cursor-pointer text-sm font-medium hover:bg-blue-600 dark:hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900">
           Enable Color Customization
         </button>
       </div>
       <div id="color-controls" class="space-y-0" aria-label="RGB color channel adjustment controls">
         <!-- Hue and Contrast Controls -->
-        <div class="space-y-3 p-4 border-b border-gray-300">
-          <h3 class="text-sm font-bold text-gray-800 mb-3">Global Adjustments</h3>
+        <div class="space-y-3 p-4 border-b border-gray-300 dark:border-gray-700">
+          <h3 class="text-sm font-bold text-gray-800 dark:text-gray-100 mb-3">Global Adjustments</h3>
           <div class="space-y-3">
             <div class="space-y-1">
-              <label for="hue-input" class="text-xs font-medium text-gray-700 block">Hue Rotation (degrees)</label>
+              <label for="hue-input" class="text-xs font-medium text-gray-700 dark:text-gray-300 block">Hue Rotation (degrees)</label>
               <input type="number" id="hue-input" min="-180" max="180" value="0" step="1"
                 aria-label="Hue rotation in degrees"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
             </div>
             <div class="space-y-1">
-              <label for="contrast-input" class="text-xs font-medium text-gray-700 block">Contrast (%)</label>
+              <label for="contrast-input" class="text-xs font-medium text-gray-700 dark:text-gray-300 block">Contrast (%)</label>
               <input type="number" id="contrast-input" min="0" max="200" value="100" step="1"
                 aria-label="Contrast percentage"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
             </div>
           </div>
         </div>
 
         <!-- RGB Channel Controls -->
         <div class="space-y-3 p-4">
-          <h3 class="text-sm font-bold text-gray-800 mb-3">RGB Channel Adjustments</h3>
-          <p class="text-xs text-gray-600 mb-4">Adjust each channel to distinguish and compose different colors. Each
+          <h3 class="text-sm font-bold text-gray-800 dark:text-gray-100 mb-3">RGB Channel Adjustments</h3>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mb-4">Adjust each channel to distinguish and compose different colors. Each
             channel controls how strongly that color appears.</p>
 
           <div class="space-y-4">
             <!-- Red Channel -->
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <label for="red-channel-input" class="text-xs font-medium text-gray-700">Red Channel (Hex)</label>
-                <span id="red-channel-value" class="text-xs text-gray-600 font-mono">#FF0000</span>
+                <label for="red-channel-input" class="text-xs font-medium text-gray-700 dark:text-gray-300">Red Channel (Hex)</label>
+                <span id="red-channel-value" class="text-xs text-gray-600 dark:text-gray-400 font-mono">#FF0000</span>
               </div>
               <input type="text" id="red-channel-input" value="#FF0000" pattern="^#[0-9A-Fa-f]{6}$"
                 placeholder="#FF0000" maxlength="7" aria-label="Red channel hex color code"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent font-mono uppercase">
+                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500 dark:focus:ring-red-400 focus:border-transparent font-mono uppercase bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
             </div>
 
             <!-- Green Channel -->
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <label for="green-channel-input" class="text-xs font-medium text-gray-700">Green Channel (Hex)</label>
-                <span id="green-channel-value" class="text-xs text-gray-600 font-mono">#00FF00</span>
+                <label for="green-channel-input" class="text-xs font-medium text-gray-700 dark:text-gray-300">Green Channel (Hex)</label>
+                <span id="green-channel-value" class="text-xs text-gray-600 dark:text-gray-400 font-mono">#00FF00</span>
               </div>
               <input type="text" id="green-channel-input" value="#00FF00" pattern="^#[0-9A-Fa-f]{6}$"
                 placeholder="#00FF00" maxlength="7" aria-label="Green channel hex color code"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent font-mono uppercase">
+                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400 focus:border-transparent font-mono uppercase bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
             </div>
 
             <!-- Blue Channel -->
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <label for="blue-channel-input" class="text-xs font-medium text-gray-700">Blue Channel (Hex)</label>
-                <span id="blue-channel-value" class="text-xs text-gray-600 font-mono">#0000FF</span>
+                <label for="blue-channel-input" class="text-xs font-medium text-gray-700 dark:text-gray-300">Blue Channel (Hex)</label>
+                <span id="blue-channel-value" class="text-xs text-gray-600 dark:text-gray-400 font-mono">#0000FF</span>
               </div>
               <input type="text" id="blue-channel-input" value="#0000FF" pattern="^#[0-9A-Fa-f]{6}$"
                 placeholder="#0000FF" maxlength="7" aria-label="Blue channel hex color code"
-                class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono uppercase">
+                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent font-mono uppercase bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
             </div>
           </div>
         </div>
       </div>
       <button id="reset-color-button" type="button" aria-label="Reset color adjustments to default"
-        class="mt-4 w-full py-2 px-2.5 bg-gray-200 text-gray-700 border-none rounded cursor-pointer text-sm font-medium hover:bg-gray-300 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2">
+        class="mt-4 w-full py-2 px-2.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 border-none rounded cursor-pointer text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">
         Reset to Default
       </button>
     </section>

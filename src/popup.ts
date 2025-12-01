@@ -225,6 +225,24 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Detect and apply dark mode based on system preference for color customization
+  function applyDarkModeForColorCustomization() {
+    // Check system preference
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }
+
+  // Apply dark mode on load
+  applyDarkModeForColorCustomization();
+
+  // Listen for system theme changes
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyDarkModeForColorCustomization);
+  }
+
   // Start live updates
   startLiveUpdates();
 
@@ -578,11 +596,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isEnabled) {
       colorEnabledButton.textContent = "Disable Color Customization";
       colorEnabledButton.className =
-        "w-full py-2.5 px-2.5 bg-red-500 text-white border-none rounded cursor-pointer text-sm font-medium hover:bg-red-600 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2";
+        "w-full py-2.5 px-2.5 bg-red-500 dark:bg-red-600 text-white border-none rounded cursor-pointer text-sm font-medium hover:bg-red-600 dark:hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 dark:focus:ring-red-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900";
     } else {
       colorEnabledButton.textContent = "Enable Color Customization";
       colorEnabledButton.className =
-        "w-full py-2.5 px-2.5 bg-blue-500 text-white border-none rounded cursor-pointer text-sm font-medium hover:bg-blue-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2";
+        "w-full py-2.5 px-2.5 bg-blue-500 dark:bg-blue-600 text-white border-none rounded cursor-pointer text-sm font-medium hover:bg-blue-600 dark:hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900";
     }
   }
 
