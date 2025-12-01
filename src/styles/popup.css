@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Screen reader only utility class for accessible hidden text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Color customization RGB controls styling */
+#color-controls input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+#color-controls input[type="range"]::-webkit-slider-track {
+  background: #e5e7eb;
+  height: 8px;
+  border-radius: 4px;
+}
+
+#color-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+#color-controls input[type="range"]::-moz-range-track {
+  background: #e5e7eb;
+  height: 8px;
+  border-radius: 4px;
+}
+
+#color-controls input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+/* Hex input field styling */
+#color-controls input[type="text"][id$="-channel-input"] {
+  letter-spacing: 0.05em;
+}
+
+#red-channel-input:focus {
+  border-color: rgb(220, 38, 38);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+}
+
+#green-channel-input:focus {
+  border-color: rgb(22, 163, 74);
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+}
+
+#blue-channel-input:focus {
+  border-color: rgb(37, 99, 235);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Disabled state for color controls */
+#color-controls:has(input:disabled) {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+#color-controls input[type="range"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
